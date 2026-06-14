@@ -38,7 +38,7 @@ from dataclasses import dataclass
 from datetime import datetime, timezone
 
 from .chrome_compat import apply_chromedriver_compat_patch
-from .fcm_compat import apply_fcm_b64_padding_patch
+from .fcm_compat import apply_fcm_compat_patches
 from .gfmt_secrets import GfmtSecretsError, materialize_if_missing
 from .install_gfmt import GFMT_PINNED_COMMIT, gfmt_path
 from .models import Fix
@@ -107,7 +107,7 @@ def _ensure_gfmt_on_path() -> None:
     except GfmtSecretsError as e:
         raise FindHubError(str(e)) from e
     apply_chromedriver_compat_patch()
-    apply_fcm_b64_padding_patch()
+    apply_fcm_compat_patches()
     _patch_shared_key_retrieval_for_ci()
 
 
